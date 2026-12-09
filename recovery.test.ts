@@ -90,3 +90,20 @@ test('single-connection and honest-status invariants hold across many event trac
   }
   assert.ok(frontier.size>30);
 });
+
+
+test('an interrupted acknowledgment cannot connect after the network comes back', () => {
+  const pending = step(start(), 'refreshed');
+  const offline = reduce(pending, {type:'offline'});
+  assert.equal(reduce(offline, {type:'accepted', epoch:pending.epoch}), offline);
+
+  // The session is still valid, so recovery bypasses refresh but needs a fresh acknowledgment.
+  const reconnecting = reduce(offline, {type:'online'});
+  assert.equal(reconnecting.phase, 'connecting');
+  assert.equal(reconnecting.sessionValid, true);
+  assert.equal(isConnected(reconnecting), false);
+  assert.equal(reduce(reconnecting, {type:'accepted', epoch:pending.epoch}), reconnecting);
+  const recovered = step(reconnecting, 'accepted');
+  assert.equal(isConnected(recovered), true);
+  assert.equal(recovered.connection, reconnecting.epoch);
+});
