@@ -1,0 +1,12 @@
+{
+  "name": "realtime-session-recovery-lab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=24"},
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test *.test.ts *.test.mjs",
+    "start": "npm run build && node serve.mjs"
+  }
+}

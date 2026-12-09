@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Interactive, network-free TypeScript simulator for honest real-time connection states."><title>Realtime Session Recovery Lab</title><link rel="stylesheet" href="./style.css"></head>
+<body><main>
+<p class="eyebrow">Synthetic engineering lab</p>
+<h1>The socket opened.<br>Is the session actually live?</h1>
+<p class="intro">Drive two views of the same in-memory simulation. The first trusts the socket; the other waits for the current session to be accepted.</p>
+<section aria-label="Comparison" class="cards">
+<article><p class="eyebrow">Transport only</p><h2 id="naive">Disconnected</h2><p>Reports the simulated transport as soon as it opens.</p></article>
+<article class="focus"><p class="eyebrow">Session-aware</p><h2 id="status" aria-live="polite">Not started</h2><p id="reason">Start a simulated session.</p></article>
+</section>
+<dl><div><dt>Network</dt><dd id="network">Online</dd></div><div><dt>Generation</dt><dd id="epoch">0</dd></div><div><dt>Accepted connections</dt><dd id="count">0</dd></div></dl>
+<section aria-labelledby="scenarios"><h2 id="scenarios">Run a scenario</h2><p>Start once. Then expire the session while offline, or inject overlapping reconnect attempts.</p>
+<div class="controls">
+<button id="start" type="button" class="primary">Start session</button><button id="offline" type="button">Go offline</button><button id="online" type="button">Go online</button><button id="expire" type="button">Expire session</button><button id="retry" type="button">Retry</button><button id="race" type="button">Inject reconnect race</button><button id="fail" type="button" aria-pressed="false">Fail next refresh</button><button id="timeout" type="button" aria-pressed="false">Time out next refresh</button><button id="reset" type="button">Reset</button>
+</div></section>
+<section aria-labelledby="timeline"><h2 id="timeline">Event timeline</h2><ol id="events" aria-label="Most recent event first"></ol></section>
+<footer>All sessions and transport events are synthetic. No accounts, tokens, network connections or services are needed.</footer>
+</main><script type="module" src="./demo.js"></script></body></html>
